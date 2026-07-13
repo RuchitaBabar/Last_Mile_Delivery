@@ -2,6 +2,8 @@
 
 This monorepo contains the complete frontend and backend codebase for the Last-Mile Delivery Tracker application.
 
+**Repository:** https://github.com/RuchitaBabar/Last_Mile_Delivery.git
+
 ---
 
 ## Workspace Structure
@@ -48,6 +50,37 @@ cd frontend
 npm install
 npm run dev
 ```
+
+---
+
+## Deployment
+
+### Frontend (Vercel)
+1. Go to [vercel.com](https://vercel.com) and import the GitHub repo: `RuchitaBabar/Last_Mile_Delivery`.
+2. Set **Root Directory** to `frontend`.
+3. Framework preset: **Vite** (auto-detected from `vercel.json`).
+4. Add environment variable:
+   - `VITE_API_URL` = your Render backend URL (e.g. `https://last-mile-delivery-backend.onrender.com`)
+5. Deploy. Vercel will assign a URL like `https://last-mile-delivery.vercel.app`.
+
+### Backend (Render)
+1. Go to [render.com](https://render.com) → **New** → **Blueprint** (or **Web Service**).
+2. Connect the GitHub repo: `RuchitaBabar/Last_Mile_Delivery`.
+3. Render reads the root `render.yaml` and creates the backend web service with `rootDir: backend`.
+4. Set these environment variables in the Render dashboard:
+   - `DATABASE_URL` — MySQL connection string (Render does not host MySQL; use PlanetScale, Aiven, Railway, or your own MySQL server)
+   - `JWT_SECRET` — a long random secret string
+   - `FRONTEND_URL` — your Vercel frontend URL (e.g. `https://last-mile-delivery.vercel.app`)
+   - `EMAIL_SERVICE_API_KEY` — `dummy_api_key` for console-only email simulation
+5. After the first deploy, push the schema and seed production data from your machine:
+   ```bash
+   cd backend
+   DATABASE_URL="your_production_mysql_url" npx prisma db push
+   DATABASE_URL="your_production_mysql_url" npx ts-node src/scripts/seed-data.ts
+   ```
+6. Copy the Render service URL (e.g. `https://last-mile-delivery-backend.onrender.com`) and set it as `VITE_API_URL` on Vercel, then redeploy the frontend.
+
+See `backend/README.md` for additional Render deployment notes.
 
 ---
 
