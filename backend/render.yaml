@@ -1,10 +1,11 @@
 services:
   - type: web
     name: last-mile-delivery-backend
-    env: node
+    runtime: node
     rootDir: backend
     buildCommand: npm install && npx prisma generate && npm run build
     startCommand: npm start
+    healthCheckPath: /
     envVars:
       - key: NODE_ENV
         value: production
@@ -13,8 +14,8 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
-        sync: false
+        generateValue: true
       - key: EMAIL_SERVICE_API_KEY
-        sync: false
+        value: dummy_api_key
       - key: FRONTEND_URL
         sync: false
